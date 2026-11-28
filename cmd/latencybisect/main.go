@@ -47,6 +47,10 @@ func run() error {
 	failOnFinding := flag.Bool("fail", false, "exit 2 if any regression is found")
 	flag.Parse()
 
+	if *minSamples < 2 {
+		return fmt.Errorf("-min-samples must be at least 2")
+	}
+
 	var beforeTraces, afterTraces []trace.Trace
 	var err error
 
